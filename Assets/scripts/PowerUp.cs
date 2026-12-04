@@ -15,10 +15,7 @@ public class PowerUp : MonoBehaviour
         if (collected || !other.CompareTag("Player")) return;
         collected = true;
 
-        if (fxPrefab != null)
-        {
-            Instantiate(fxPrefab, transform.position, Quaternion.identity);
-        }
+        FxPool.Spawn(fxPrefab, transform.position);
 
         if (SfxPlayer.Instance != null && clip != null)
         {
@@ -26,6 +23,10 @@ public class PowerUp : MonoBehaviour
         }
 
         if (other.TryGetComponent(out PlayerController p)) p.BoostSpeed(multiplier, duration);
+#if A5_BEFORE
         Destroy(gameObject);
+#else
+        gameObject.SetActive(false);
+#endif
     }
 }
