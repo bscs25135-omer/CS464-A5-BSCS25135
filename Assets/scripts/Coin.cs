@@ -6,12 +6,15 @@ public class Coin : MonoBehaviour
 {
     [SerializeField] CoinType type = CoinType.Normal;
     [SerializeField] int value = 1;
-    [SerializeField] float spinSpeed = 90f;
     [SerializeField] GameObject fxPrefab;
     [SerializeField] AudioClip clip;
     bool collected;
+    PickupPool ownerPool;
+    PickupSpin spin;
 
-    void Update() => transform.Rotate(0f, spinSpeed * Time.deltaTime, 0f);
+    void Awake() => spin = GetComponent<PickupSpin>();
+
+    public void SetOwnerPool(PickupPool pool) => ownerPool = pool;
 
     public void ResetCoin()
     {
@@ -24,10 +27,7 @@ public class Coin : MonoBehaviour
         if (collected || !other.CompareTag("Player")) return;
         collected = true;
 
-        if (fxPrefab != null)
-        {
-            Instantiate(fxPrefab, transform.position, Quaternion.identity);
-        }
+        FxPool.Spawn(fxPrefab, transform.position);
 
         if (SfxPlayer.Instance != null && clip != null)
         {
@@ -43,6 +43,15 @@ public class Coin : MonoBehaviour
                 case CoinType.Blue: GameManager.Instance.CollectBlueCoin(); break;
             }
         }
+
+#if !A5_BEFORE
+        if (ownerPool != null && spin != null)
+        {
+            collected = false;
+            ownerPool.Return(spin);
+            return;
+        }
+#endif
         gameObject.SetActive(false);
     }
 }

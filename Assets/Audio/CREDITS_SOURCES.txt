@@ -11,6 +11,8 @@ Files:
 - lose.wav: Falling pitch sweep tone (1.0s, 44.1 kHz 16-bit mono PCM).
 - music_loop.wav: 8-second ambient chord pad and arpeggio loop (44.1 kHz 16-bit mono PCM).
 - hum_loop.wav: 110 Hz tone with 2 Hz vibrato, exact 220 full cycles for clean looping (2.0s, 44.1 kHz 16-bit mono PCM).
+- door-open.wav: Rising mechanical latch sweep (0.28s, 44.1 kHz 16-bit mono PCM).
+- door-shut.wav: Low door thud and latch clack (0.22s, 44.1 kHz 16-bit mono PCM).
 
 Author: BSCS25135
 Licence: Own work / CC0 (Public Domain)

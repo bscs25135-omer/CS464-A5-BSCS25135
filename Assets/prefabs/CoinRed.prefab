@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 7116309273514395024}
   - component: {fileID: 3023464225988949051}
   - component: {fileID: 4517627882025524380}
+  - component: {fileID: 6812366791340476095}
   m_Layer: 0
   m_Name: CoinRed
   m_TagString: Untagged
@@ -160,7 +161,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Coin
   type: 1
   value: 1
-  spinSpeed: 90
+  fxPrefab: {fileID: 0}
+  clip: {fileID: 0}
 --- !u!54 &4517627882025524380
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -188,3 +190,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &6812366791340476095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7881619735315408803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4aaba660167ce211b8a5e2662467be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupSpin
+  visual: {fileID: 1615009093947898011}
+  degreesPerSecond: 90
+  bobHeight: 0.12
+  bobSpeed: 1.5
+  bobPhase: 0

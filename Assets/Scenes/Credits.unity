@@ -15,16 +15,16 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogColor: {r: 0, g: 0, b: 0, a: 1}
   m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogDensity: 0
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.2901961, g: 0.33333334, b: 0.40784314, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 0}
+  m_Sun: {fileID: 1152600444}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -94,7 +94,7 @@ LightmapSettings:
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
   m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: e04d5505ef705643ab8f11a16b0da8f4, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -341,6 +341,88 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279482046}
   m_CullTransparentMesh: 1
+--- !u!1 &605584821
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 605584823}
+  - component: {fileID: 605584822}
+  m_Layer: 0
+  m_Name: A5System
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &605584822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605584821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85d31ad3dddfa60baa03e3db6dbaac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLighting
+  sun: {fileID: 1152600444}
+  looks:
+  - mood: clear
+    sunColor: {r: 1, g: 1, b: 1, a: 1}
+    sunIntensity: 0.6
+    ambientColor: {r: 0.2901961, g: 0.33333334, b: 0.40784314, a: 1}
+    fogColor: {r: 0, g: 0, b: 0, a: 1}
+    fogDensity: 0
+  - mood: crisp
+    sunColor: {r: 1, g: 0.96862745, b: 0.9019608, a: 1}
+    sunIntensity: 1.1
+    ambientColor: {r: 0.24313726, g: 0.32156864, b: 0.4, a: 1}
+    fogColor: {r: 0.78431374, g: 0.8627451, b: 0.92156863, a: 1}
+    fogDensity: 0
+  - mood: amber
+    sunColor: {r: 1, g: 0.7882353, b: 0.53333336, a: 1}
+    sunIntensity: 0.9
+    ambientColor: {r: 0.22745098, g: 0.1764706, b: 0.21960784, a: 1}
+    fogColor: {r: 0.43137255, g: 0.3372549, b: 0.28235295, a: 1}
+    fogDensity: 0.006
+  - mood: hazy
+    sunColor: {r: 1, g: 0.60784316, b: 0.41568628, a: 1}
+    sunIntensity: 0.58
+    ambientColor: {r: 0.16862746, g: 0.14509805, b: 0.21960784, a: 1}
+    fogColor: {r: 0.2901961, g: 0.21960784, b: 0.26666668, a: 1}
+    fogDensity: 0.014
+  - mood: moody
+    sunColor: {r: 0.49411765, g: 0.6509804, b: 0.8784314, a: 1}
+    sunIntensity: 0.28
+    ambientColor: {r: 0.08627451, g: 0.1254902, b: 0.2, a: 1}
+    fogColor: {r: 0.101960786, g: 0.14901961, b: 0.22352941, a: 1}
+    fogDensity: 0.022
+  - mood: dramatic
+    sunColor: {r: 1, g: 0.8156863, b: 0.65882355, a: 1}
+    sunIntensity: 0.48
+    ambientColor: {r: 0.13725491, g: 0.10980392, b: 0.16862746, a: 1}
+    fogColor: {r: 0.21176471, g: 0.14901961, b: 0.21960784, a: 1}
+    fogDensity: 0.028
+--- !u!4 &605584823
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605584821}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &622676505
 GameObject:
   m_ObjectHideFlags: 0
@@ -885,8 +967,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.6
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -948,7 +1030,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1152600442}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalRotation: {x: 0.40821794, y: -0.23456973, z: 0.10938166, w: 0.8754261}
   m_LocalPosition: {x: 0, y: 3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1277,3 +1359,4 @@ SceneRoots:
   - {fileID: 1530615823}
   - {fileID: 1296381252}
   - {fileID: 636631728}
+  - {fileID: 605584823}

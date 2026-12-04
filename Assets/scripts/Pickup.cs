@@ -18,16 +18,17 @@ public class Pickup : MonoBehaviour
         if (collected) return;
         collected = true;
 
-        if (fxPrefab != null)
-        {
-            Instantiate(fxPrefab, transform.position, Quaternion.identity);
-        }
+        FxPool.Spawn(fxPrefab, transform.position);
 
         if (SfxPlayer.Instance != null && clip != null)
         {
             SfxPlayer.Instance.Play(clip);
         }
 
+#if A5_BEFORE
         Destroy(gameObject);
+#else
+        gameObject.SetActive(false);
+#endif
     }
 }

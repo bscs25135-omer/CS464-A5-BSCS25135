@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     [Header("Bonus Round (optional, off in the assignment levels)")]
     [SerializeField] bool bonusRound = false;
     [SerializeField] GameObject redCoinPrefab, blueCoinPrefab;
+    [SerializeField] PickupPool blueCoinPool;
     [SerializeField] int bonusCoinCount = 20;
     [SerializeField] float bonusMinRadius = 1.5f, bonusMaxRadius = 6f, arenaLimit = 9f;
 
@@ -38,6 +39,7 @@ public class GameManager : MonoBehaviour
     {
         Instance = this;
         Time.timeScale = 1f;
+        FxPool.ClearAll();
     }
 
     void Start()
@@ -110,7 +112,21 @@ public class GameManager : MonoBehaviour
                 float z = Mathf.Clamp(center.z + Mathf.Sin(angle) * radius, -arenaLimit, arenaLimit);
                 Vector3 pos = new Vector3(x, 0.5f, z);
                 if (!FreeSpot(pos)) continue;
-                Instantiate(blueCoinPrefab, pos, Quaternion.identity);
+#if !A5_BEFORE
+                if (blueCoinPool != null)
+                {
+                    PickupSpin pooled = blueCoinPool.Rent(pos, i * 1.1f);
+                    if (pooled.TryGetComponent(out Coin c))
+                    {
+                        c.SetOwnerPool(blueCoinPool);
+                        c.ResetCoin();
+                    }
+                }
+                else
+#endif
+                {
+                    Instantiate(blueCoinPrefab, pos, Quaternion.identity);
+                }
                 bonusRemaining++;
                 break;
             }
